@@ -1,7 +1,7 @@
 """Pydantic models for users, products, and shared schemas."""
 import uuid
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 
 
@@ -48,11 +48,13 @@ class ProductBase(BaseModel):
     sku: str
     brand: str = ""
     category: str
+    subcategory: Optional[str] = None
     tags: List[str] = []
-    fulfillment_type: str = "ship"  # ship | pickup | digital
+    fulfillment_type: str = "warehouse"  # warehouse | dropship | digital
     stock_quantity: int = 0
     images: List[str] = []
     variants: List[ProductVariant] = []
+    specs: Dict[str, str] = {}
     rating: float = 0.0
     review_count: int = 0
     featured: bool = False
@@ -75,6 +77,8 @@ class ProductUpdate(BaseModel):
     stock_quantity: Optional[int] = None
     images: Optional[List[str]] = None
     variants: Optional[List[ProductVariant]] = None
+    specs: Optional[Dict[str, str]] = None
+    subcategory: Optional[str] = None
     featured: Optional[bool] = None
 
 
