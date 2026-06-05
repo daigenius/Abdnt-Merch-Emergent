@@ -1,0 +1,175 @@
+{
+  "project_name": "Abundant Merchandise",
+  "domain": "Ecommerce",
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast - tailored for modern retail)",
+  "design_philosophy": {
+    "core_principles": [
+      "Clarity and trust above all. The layout must feel like a premium, established retail brand (Overstock/Wayfair vibe).",
+      "Function-first design: Every pixel must serve the shopping experience. Filters and navigation should be highly visible and intuitive.",
+      "Use ample whitespace to balance high-density catalog grids.",
+      "Orange is used strictly for conversion actions (Add to Cart, Checkout) and sale highlights. Never as a large background fill."
+    ],
+    "emotional_tone": "Professional, trustworthy, value-driven, structured."
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#E8621A",
+      "hover": "#D05515",
+      "foreground": "#FFFFFF",
+      "usage": "Primary buttons, sale badges, active states, key interactive highlights."
+    },
+    "neutral": {
+      "50": "#F9FAFB",
+      "100": "#F3F4F6",
+      "200": "#E5E7EB",
+      "300": "#D1D5DB",
+      "700": "#374151",
+      "800": "#4A4A4A",
+      "900": "#111827",
+      "usage": "Base backgrounds, subtle card borders, and primary text colors. Use #4A4A4A for standard body text, #111827 for headings."
+    },
+    "background": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "surface_alt": "#F9FAFB",
+    "border": "#E5E7EB",
+    "text_primary": "#111827",
+    "text_secondary": "#4A4A4A",
+    "success": "#10B981",
+    "danger": "#EF4444"
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight text-gray-900",
+      "h2": "text-2xl md:text-3xl font-bold tracking-tight text-gray-900",
+      "h3": "text-xl md:text-2xl font-semibold text-gray-900",
+      "h4": "text-lg font-semibold text-gray-900",
+      "body": "text-base text-[#4A4A4A] leading-relaxed",
+      "small": "text-sm text-gray-500",
+      "overline": "text-xs font-bold uppercase tracking-widest text-gray-500"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Generous. Use p-6 to p-8 inside cards, gap-8 in grids.",
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_patterns": {
+      "product_grid": "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "category_grid": "grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4",
+      "bento_banners": "grid-cols-1 md:grid-cols-12 gap-6 with span variations (e.g., col-span-8 and col-span-4)"
+    },
+    "surfaces": {
+      "cards": "bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow",
+      "product_card": "group relative bg-white border border-gray-100 rounded-xl overflow-hidden hover:border-orange-500/30 transition-all",
+      "dropdowns": "bg-white border border-gray-200 rounded-md shadow-lg"
+    }
+  },
+  "components": {
+    "navigation": {
+      "style": "Sticky header with announcement bar. Center mega-menu, left logo, right icons. 'All Departments' sidebar toggle. Use Lucide icons.",
+      "mobile": "Hamburger menu with accordion sub-categories."
+    },
+    "buttons": {
+      "primary": "bg-[#E8621A] text-white hover:bg-[#D05515] font-semibold rounded-md px-6 py-3 transition-colors",
+      "secondary": "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium rounded-md px-6 py-3 transition-colors",
+      "ghost": "text-gray-600 hover:text-[#E8621A] hover:bg-orange-50 px-4 py-2 rounded-md transition-colors"
+    },
+    "filters": {
+      "layout": "Left sidebar on desktop, slide-out drawer on mobile.",
+      "patterns": [
+        "Collapsible facet groups (accordion style)",
+        "Multi-select checkboxes with product counts",
+        "Visual price slider",
+        "Applied filter pills at the top of the grid with 'Clear All'"
+      ]
+    },
+    "badges": {
+      "sale": "bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-sm uppercase tracking-wider absolute top-3 left-3 z-10",
+      "fulfillment": "bg-gray-900 text-white text-xs font-semibold px-2 py-1 rounded-sm absolute top-3 right-3 z-10"
+    },
+    "inputs": "Shadcn input/select components, border-gray-300 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 rounded-md"
+  },
+  "motion_and_interaction": {
+    "hover_states": "Product image swap on hover, slight upward translation (-translate-y-1) on cards, button color darkens.",
+    "transitions": "Use transition-all duration-300 ease-in-out universally.",
+    "loading": "Use skeleton loaders for product grids and category blocks instead of spinners."
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "stroke_width": 1.5,
+    "logo_instructions": "Create a stylized text logo using a CSS orange/gray star-burst shape next to 'Abundant MERCHANDISE' text."
+  },
+  "media": {
+    "hero_banners": [
+      {
+        "url": "https://images.pexels.com/photos/5625003/pexels-photo-5625003.jpeg",
+        "description": "Red and black sale tags offering discounts. Use as background for Flash Sale or main promo banner.",
+        "category": "hero"
+      },
+      {
+        "url": "https://images.pexels.com/photos/5872176/pexels-photo-5872176.jpeg",
+        "description": "Workspace with laptop and gift box. Good for 'New Arrivals' or general promo.",
+        "category": "hero"
+      }
+    ],
+    "categories": [
+      {
+        "name": "Home & Garden",
+        "url": "https://images.unsplash.com/photo-1724582586529-62622e50c0b3",
+        "category": "category_tile"
+      },
+      {
+        "name": "Electronics",
+        "url": "https://images.pexels.com/photos/705164/computer-laptop-work-place-camera-705164.jpeg",
+        "category": "category_tile"
+      },
+      {
+        "name": "Fashion",
+        "url": "https://images.pexels.com/photos/13158675/pexels-photo-13158675.jpeg",
+        "category": "category_tile"
+      },
+      {
+        "name": "Beauty",
+        "url": "https://images.pexels.com/photos/7256102/pexels-photo-7256102.jpeg",
+        "category": "category_tile"
+      },
+      {
+        "name": "Sports",
+        "url": "https://images.pexels.com/photos/6740821/pexels-photo-6740821.jpeg",
+        "category": "category_tile"
+      },
+      {
+        "name": "Tools & Hardware",
+        "url": "https://images.pexels.com/photos/220639/pexels-photo-220639.jpeg",
+        "category": "category_tile"
+      }
+    ],
+    "testimonials": [
+      {
+        "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.pexels.com/photos/26872232/pexels-photo-26872232.jpeg",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.pexels.com/photos/12931653/pexels-photo-12931653.jpeg",
+        "category": "avatar"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Use standard Tailwind CSS configuration but add custom colors: primary (#E8621A).",
+    "Build the Mega Menu using headless UI or Shadcn Navigation Menu, ensuring it supports image tiles for subcategories.",
+    "Create a responsive 'All Departments' sidebar toggle (like Amazon) that slides out on desktop and mobile.",
+    "Implement the product card with a second-image hover effect and clear badges (Sale vs Fulfillment Type).",
+    "Ensure the Shop page has a left sidebar for filters (desktop) that matches the SaaSFrame ecommerce filter patterns: multi-select checkboxes, applied filter pills, and clear all functionality.",
+    "Use pure HTML/Tailwind for the complex, responsive homepage layout to accommodate bento grids and banners easily.",
+    "All interactive and key informational elements MUST include a 'data-testid' attribute (e.g., data-testid='add-to-cart-button')."
+  ]
+}
