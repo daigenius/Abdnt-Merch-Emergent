@@ -1,0 +1,43 @@
+{
+  "summary": "End-to-end testing of Abundant Merchandise (Phase 1). Backend pytest: 21/21 pass (after one test-only email-case fix). Frontend Playwright: Home, Navbar, Shop (search/sort/filter/pagination/applied-pills/clear), Category, PDP, Login, Register, ProtectedRoute (/account anon -> /login, /admin customer -> /), and Admin CRUD (create+search+edit+delete-with-confirm) all working. Invalid login shows inline error. Cookie-based JWT auth works via Playwright context.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/auth/refresh", "issue": "Returns 501 'Refresh endpoint not used in this build' — implemented but disabled; safe but stub-like."},
+      {"endpoint": "CORS middleware", "issue": "CORS_ORIGINS='*' combined with allow_credentials=True is invalid per spec (browsers ignore credentials with wildcard). Currently works because the preview routes API on the same origin, but will break if used from cross-origin clients. Set CORS_ORIGINS to the explicit frontend origin."},
+      {"endpoint": "/api/auth/register & login", "issue": "Customer credentials user@demo.com / User@123 listed in review_request are NOT seeded by backend startup (only admin from ADMIN_EMAIL/ADMIN_PASSWORD is auto-seeded). seed_db.py exists but is never executed at startup. Tests can self-register, but documented demo user does not exist out of the box."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin product table", "issues": ["Every product row's Category column displays 'Auto' (seed data appears to mis-tag all 69 products under an 'auto' category that is NOT one of the 8 supported category slugs). Home page counts (Home & Garden 11, Electronics 11, Fashion 10, ...) sum to ~69, so products do have correct slugs — the Admin table 'Category' display value 'Auto' is therefore suspicious/possibly a label bug. Worth verifying the column mapping in AdminDashboard.jsx renders product.category (not subcategory)."]},
+      {"screen": "Admin stats", "issues": ["TOTAL PRODUCTS shows 69 (seed_db.py advertises 88) and OUT OF STOCK shows 0 — seed is either partial or in-memory products were trimmed."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Decide demo customer story: either auto-seed user@demo.com/User@123 (via seed_db on startup or env-driven seed), or update review docs to drop that requirement.",
+    "Tighten CORS_ORIGINS in backend/.env to the actual frontend URL instead of '*' (required for true cross-origin cookie auth).",
+    "Either implement or remove /api/auth/refresh (currently returns 501).",
+    "Investigate Admin table Category column showing 'Auto' for every row — likely renders a derived/incorrect field. Verify it shows the actual product.category slug/name.",
+    "Re-run seed_db.py to restore the full 88-product catalog if intended."
+  ],
+  "critical_code_review_comments": [
+    "auth_utils.set_auth_cookies uses samesite='none' + secure=True which is correct for cross-site cookie auth (works in preview), but pair with explicit CORS origin (not '*').",
+    "server.py uses inline __import__('uuid') / __import__('datetime') in handlers — minor smell; just import once at top.",
+    "AdminDashboard.jsx has 683 lines — exceeds the 700-line guideline ceiling closely; consider splitting modal form into its own component before adding Phase 2 features.",
+    "On /api/admin/products the search regex uses re.escape — good (no ReDoS risk).",
+    "Product model exposes ConfigDict(extra='ignore') — safe; but stale legacy fields in DB will be silently dropped, which may hide schema drift bugs.",
+    "Frontend AuthContext relies entirely on cookie-based /auth/me — there's no client visibility into token expiry; UX of expired sessions is silent 401 logout."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (21/21)", "frontend": "~95% (all listed flows verified; user@demo.com not seeded)"},
+  "test_credentials": "Admin: admin@abundantmerchandise.com / Admin@123 (works). Customer user@demo.com / User@123 is NOT pre-seeded — tests register a fresh user ad hoc.",
+  "seed_data_creation": "Created a unique test customer (test_cust_*@demo.com / Passw0rd!) and a temporary admin product TEST-UI-* which was created, edited, and deleted within the same flow so the seeded catalog is unchanged.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest suite at /app/backend/tests/backend_test.py is green and covers auth (register/login/me/logout), categories, products (filters/sort/pagination/single/404), admin RBAC, admin stats and admin CRUD. The Admin products tab is opened via the 'Manage products' card link on the overview tab (or by clicking the 'Products' tab button, which has an icon — use 'text=Manage products' or testid-driven path). The Admin modal Category field is a plain text input — fill it with the slug ('electronics'), do NOT treat it as a Combobox. Stock field requires scrollIntoView before .fill in 1080p viewport.",
+  "rca of the issue": "N/A — no functional defects. The only behaviour gaps versus the brief are: (1) demo customer user@demo.com/User@123 is not auto-seeded by backend startup (only admin is, from ADMIN_EMAIL/ADMIN_PASSWORD); (2) CORS_ORIGINS='*' with credentials is RFC-invalid; (3) admin table Category column visual is suspicious. None block any Phase-1 user flow."
+}
